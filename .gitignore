@@ -43,3 +43,9 @@ htmlcov/
 # Logs & Data
 *.log
 mosquitto/data/
+
+# Frontend build & archives
+node_modules/
+frontend/dist/
+frontend.zip
+frontend/.FullName

@@ -9,6 +9,7 @@ import uvicorn
 
 from src.config import settings
 from src.api.routes import router, set_dependencies
+from src.api.dashboard_routes import dash
 from src.api.websockets import ws_manager
 from src.orchestrator.engine import VidyutSyncOrchestrator
 from src.connectors.database import TimescaleRepository
@@ -118,6 +119,10 @@ app.add_middleware(
 
 # Mount Routes
 app.include_router(router)
+# Dashboard-compatible routes consumed by the React frontend
+# These serve /factory, /energy/kpis, /energy/series, /agents, /agents/logs,
+# /schedules, /battery, /analytics, /alerts
+app.include_router(dash)
 
 
 @app.websocket("/ws/live")
